@@ -8,7 +8,8 @@ public class GameSession {
     private Player player;
     private Tower tower;
 
-    public GameSession(GameMap map, Player player, Tower tower) {
+    public GameSession(UUID id, GameMap map, Player player, Tower tower) {
+        this.id = UUID.randomUUID();
         this.map = map;
         this.player = player;
         this.tower = tower;
@@ -17,7 +18,9 @@ public class GameSession {
     public GameMap getMap() {
         return this.map;
     }
-
+    public UUID getId() {
+        return this.id;
+    }
     public Player getPlayer(){
         return this.player;
     }
