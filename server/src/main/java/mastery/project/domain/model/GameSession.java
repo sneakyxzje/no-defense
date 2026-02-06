@@ -14,12 +14,12 @@ public class GameSession {
         this.tower = tower;
     }
 
-    public GameMap getMap(GameMap map) {
-        return this.map = map;
+    public GameMap getMap() {
+        return this.map;
     }
 
-    public Player getPlayer(Player player){
-        return this.player = player;
+    public Player getPlayer(){
+        return this.player;
     }
 
     public Tower getTower(Tower tower) {
