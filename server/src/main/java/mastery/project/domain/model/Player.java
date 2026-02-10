@@ -2,15 +2,19 @@ package mastery.project.domain.model;
 
 public class Player {
     private int gold = 20;
-    private int lives = 20;
+    private int health = 20;
 
-    public Player(int gold, int lives) {
+    public Player(int gold, int health) {
         this.gold = gold;
-        this.lives = lives;
+        this.health = health;
     }
 
     public int getGold() {
         return this.gold;
+    }
+
+    public int getHealth() {
+        return this.health;
     }
     public void earnGold(int amount) {
         this.gold += amount;
