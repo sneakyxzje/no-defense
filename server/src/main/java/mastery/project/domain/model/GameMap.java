@@ -1,12 +1,19 @@
 package mastery.project.domain.model;
 
+import java.util.List;
+
 import mastery.project.domain.valueobject.Coordinates;
 
 public class GameMap {
     private Tower[][] towers = new Tower[20][15];
-    
-    public GameMap(Tower[][] tower) {
+    private List<Coordinates> waypoints;
+    public GameMap(Tower[][] tower, List<Coordinates> waypoints) {
         this.towers = tower;
+        this.waypoints = waypoints;
+    }
+
+    public List<Coordinates> getWaypoints() {
+        return this.waypoints;
     }
 
     public boolean isCellEmpty(int x, int y) {
