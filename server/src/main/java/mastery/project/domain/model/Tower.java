@@ -1,9 +1,12 @@
 package mastery.project.domain.model;
 
+import java.util.UUID;
+
 import mastery.project.domain.valueobject.Coordinates;
 
 public class Tower {
-    private int id;
+    private UUID id;
+    private String type;
     private int health;    
     private int damage;
     private double range;
@@ -11,8 +14,11 @@ public class Tower {
     private String name;
     private int gold;
     private String skin;
-
-    public Tower(int health, int damage, double range, double reloadSpeed, String name, int gold, String skin, Coordinates position) {
+    private long lastAttackTime;
+    private UUID targetId;
+    public Tower(UUID id,String type, int health, int damage, double range, double reloadSpeed, String name, int gold, String skin, Coordinates position, long lastAttackTime) {
+        this.id = id;
+        this.type = type;
         this.health = health;
         this.damage = damage;
         this.range = range;
@@ -21,10 +27,39 @@ public class Tower {
         this.gold = gold;
         this.skin = skin;
         this.coordinates = position;
+        this.lastAttackTime = lastAttackTime;
     }
 
+    public UUID getTargetId() {
+        return this.targetId;
+    }
+
+    public String getType() {
+        return this.type;
+    }
+    public void setTargetId(UUID targetId) {
+        this.targetId = targetId;
+    }
+    public UUID getId() {
+        return this.id;
+    }
+    public void setId(UUID id) {
+        this.id = id;
+    }
     public int getHealth() {
         return this.health;
+    }
+
+    public long getLastAttackTime() {
+        return this.lastAttackTime;
+    }
+
+    public void setLastAttackTime(long lastAttackTime) {
+        this.lastAttackTime = lastAttackTime;
+    }
+
+    public double getReloadSpeed() {
+        return this.reloadSpeed;
     }
     public void setHealth(int health) {
         this.health = health;
